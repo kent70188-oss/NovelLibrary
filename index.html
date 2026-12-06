@@ -10,11 +10,11 @@
 <body>
 <header><h1>閱讀網</h1><p>AI 智慧小說搜尋與離線閱讀器</p></header>
 <main>
-<section class="panel"><h2>小說搜尋</h2><form id="searchForm"><input id="keyword" placeholder="輸入小說名稱或作者" aria-label="小說名稱或作者"><button>搜尋來源</button></form><p class="hint">搜尋時不會自動開啟其他網站。你可以先選擇來源，再自行決定是否查看外部搜尋結果。</p><div id="searchResults" class="book-list" hidden aria-live="polite"></div><div class="sources"><a target="_blank" rel="noopener" href="https://czbooks.net/">小說狂人</a><a target="_blank" rel="noopener" href="https://www.sto9.com/">思兔閱讀</a><a target="_blank" rel="noopener" href="https://www.oop.tw/">OOP 小說網</a></div></section>
+<section class="panel"><h2>小說搜尋</h2><form id="searchForm"><input id="keyword" placeholder="輸入小說名稱或作者" aria-label="小說名稱或作者"><button>搜尋小說</button></form><p class="hint">搜尋會整合多個小說網站與電子書平台；來源清單已收起，不會顯示在首頁。</p><div id="searchResults" class="book-list" hidden aria-live="polite"></div></section>
 <section class="panel"><h2>AI 自動文字辨識</h2><p class="hint">匯入 TXT／HTML，或貼上小說網頁文字。閱讀網會在此裝置分析正文、書名、作者線索及章節標題，確認後再存入書架。</p><input id="fileInput" type="file" accept=".txt,.html,.htm,text/plain,text/html"><p class="hint">目前支援 TXT 與 HTML 檔。EPUB 與直接跨網站讀取仍待後續整合。</p><h3>網頁文字辨識</h3><input id="webpageTitle" placeholder="小說名稱（可留空）"><textarea id="webpageText" rows="6" placeholder="在小說網站複製正文後，貼在這裡……"></textarea><button id="analyzePasted" type="button">自動辨識網頁文字</button></section>
 <section id="recognition" class="panel" hidden><h2>辨識結果確認</h2><p id="recognitionInfo" class="hint"></p><label>書名</label><input id="recognizedTitle"><label>作者</label><input id="recognizedAuthor" placeholder="未辨識到作者可自行補上"><label>小說正文與章節</label><textarea id="recognizedText" rows="12"></textarea><button id="saveRecognized" type="button">確認並加入書架</button></section>
 <section class="panel"><h2>我的書架 <span id="bookCount" class="count">0</span></h2><div id="bookList" class="book-list"><p class="hint">尚未匯入小說。</p></div></section>
 <section id="reader" class="panel reader" hidden><div class="reader-head"><button id="backBtn" class="secondary">返回書架</button><div><button id="smaller" class="secondary">A−</button><button id="larger" class="secondary">A＋</button></div></div><h2 id="readerTitle"></h2><article id="readerContent"></article></section>
-</main><footer>閱讀網 V2 · 本機優先 · 繁體中文</footer>
+</main><footer>閱讀網 V3 · 多來源搜尋 · 本機優先</footer>
 <script src="./app.js"></script>
 </body></html>
