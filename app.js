@@ -15,7 +15,19 @@ async function analyzeInput(text,meta,source){if(!cleanText(text)){alert("沒有
 $("fileInput").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{let text,meta={title:f.name};if(/\\.html?$/i.test(f.name)){const extracted=extractHtml(await f.text());text=extracted.text;meta={title:extracted.title||f.name,author:extracted.author}}else if(/\\.txt$/i.test(f.name)){text=await f.text()}else{alert("目前支援 TXT 與 HTML 檔；EPUB 匯入正在安排中。");return}await analyzeInput(text,meta,f.name);e.target.value=""}catch(err){alert("讀取失敗："+err.message)}});
 $("analyzePasted").onclick=()=>analyzeInput($("webpageText").value,{title:$("webpageTitle").value},"貼上的網頁文字");
 $("saveRecognized").onclick=async()=>{const title=$("recognizedTitle").value.trim()||"未命名小說";const content=cleanText($("recognizedText").value);if(!content){alert("小說正文不可空白。");return}const result=recognizeNovel(content,{title,author:$("recognizedAuthor").value.trim()});await saveBook({...result,addedAt:Date.now(),source:"AI文字辨識"});await renderBooks();$("recognition").hidden=true;alert("辨識結果已儲存到本機書架。")};
-$("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("keyword").value.trim();if(!q){alert("請輸入小說名稱或作者");return}const results=$("searchResults");results.hidden=false;results.replaceChildren();const intro=document.createElement("p");intro.className="hint";intro.textContent="選擇來源後才會開啟外部搜尋頁。若要在閱讀網內辨識網頁文字，請複製小說頁面文字並貼到下方「網頁文字辨識」。";results.append(intro);searchSources.forEach(source=>{const card=document.createElement("div");card.className="book-item";const label=document.createElement("strong");label.textContent=source.name;const action=document.createElement("button");action.textContent="查看搜尋結果";action.onclick=()=>window.open("https://www.google.com/search?q="+encodeURIComponent("site:"+source.domain+" "+q),"_blank","noopener");card.append(label,action);results.append(card)})});
-const searchSources=[{name:"小說狂人",domain:"czbooks.net"},{name:"思兔閱讀",domain:"sto9.com"},{name:"OOP 小說網",domain:"oop.tw"}];
+const searchSources=[
+{name:"小說狂人",domain:"czbooks.net",kind:"open"},
+{name:"思兔閱讀",domain:"sto9.com",kind:"open"},
+{name:"OOP 小說網",domain:"oop.tw",kind:"open"},
+{name:"Readmoo 讀墨",domain:"readmoo.com",kind:"licensed"},
+{name:"樂天 Kobo",domain:"kobo.com",kind:"licensed"},
+{name:"HyRead",domain:"ebook.hyread.com.tw",kind:"licensed"},
+{name:"Pubu",domain:"pubu.com.tw",kind:"licensed"},
+{name:"BOOK☆WALKER",domain:"bookwalker.com.tw",kind:"licensed"},
+{name:"KadoKado 角角者",domain:"kadokado.com.tw",kind:"licensed"},
+{name:"TAAZE 讀冊",domain:"taaze.tw",kind:"licensed"},
+{name:"udn 讀書吧",domain:"reading.udn.com",kind:"licensed"}
+];
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();const q=$("keyword").value.trim();if(!q){alert("請輸入小說名稱或作者");return}const results=$("searchResults");results.hidden=false;results.replaceChildren();const intro=document.createElement("p");intro.className="hint";intro.textContent="已整理 11 個小說搜尋入口。為避免自動跳出多個分頁，請點選「查看搜尋結果」；來源名稱不在首頁公開顯示。授權平台可能需要登入或購買才能閱讀。";results.append(intro);searchSources.forEach(source=>{const card=document.createElement("div");card.className="book-item";const label=document.createElement("strong");label.textContent="小說搜尋結果";const action=document.createElement("button");action.textContent="查看搜尋結果";action.onclick=()=>window.open("https://www.google.com/search?q="+encodeURIComponent("site:"+source.domain+" "+q),"_blank","noopener");card.append(label,action);results.append(card)})});
 $("backBtn").onclick=()=> $("reader").hidden=true;$("smaller").onclick=()=>{fontSize=Math.max(14,fontSize-2);$("readerContent").style.fontSize=fontSize+"px"};$("larger").onclick=()=>{fontSize=Math.min(32,fontSize+2);$("readerContent").style.fontSize=fontSize+"px"};
 renderBooks().catch(e=>console.error(e));if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
