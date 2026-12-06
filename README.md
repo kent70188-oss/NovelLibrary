@@ -47,3 +47,10 @@
 - Tavily 價格：https://www.tavily.com/pricing
 - Cloudflare Workers：https://developers.cloudflare.com/workers/
 - Cloudflare Secrets：https://developers.cloudflare.com/workers/configuration/secrets/
+
+
+## Cloudflare Workers 自動部署
+- Worker 設定檔：`wrangler.toml`（Worker 名稱 `novel-library-search`，入口 `cloudflare-worker.js`）。
+- Cloudflare Workers Builds 已連接此 GitHub repository 的 `main` 分支；每次推送提交會觸發部署。
+- Deploy command 建議使用 `npx wrangler deploy`，Build command 留空。
+- 部署後請在 Cloudflare Worker 的 Settings → Variables and Secrets 新增 Secret `TAVILY_API_KEY`；不要將 API Key 寫入 GitHub。
