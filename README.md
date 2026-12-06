@@ -17,3 +17,27 @@ GitHub Pages：Repository Settings → Pages → Build and deployment → Deploy
 - EPUB、AI 章節辨識、章節目錄、更新追蹤、匯出備份尚未實作。
 - 離線可讀取已匯入的 TXT；請確認有權保存匯入的作品。
 - GitHub 僅存放程式碼，不存放小說正文。
+
+
+## 多來源搜尋 API（Cloudflare Worker + Brave Search）
+
+本專案已加入 `cloudflare-worker.js`，讓閱讀網透過後端搜尋 API 查詢小說／電子書網站。搜尋金鑰不會放在前端或 GitHub。
+
+### 部署搜尋後端
+1. 建立或登入 Cloudflare 帳號，開啟 Workers & Pages。
+2. 建立一個 Worker，將本 repo 的 `cloudflare-worker.js` 完整內容貼入編輯器並部署。
+3. 在 Worker → Settings → Variables and Secrets 新增 Secret：名稱 `BRAVE_API_KEY`，值為 Brave Search API 金鑰，再重新部署。
+4. Brave Search API 金鑰請於官方控制台取得；官方要求以 `X-Subscription-Token` 傳送，不能放在前端或公開 repo。
+5. 複製 Worker 的 HTTPS 網址，打開閱讀網的「搜尋服務設定」貼上並儲存。
+
+### 搜尋服務說明
+- 搜尋 API 回傳公開搜尋結果的標題、摘要、網址及來源標籤，不會抓取或保存小說全文。
+- 目前來源白名單：小說狂人、思兔、OOP、Readmoo、Kobo、HyRead、Pubu、BOOK☆WALKER、KadoKado、TAAZE、udn 讀書吧。
+- 搜尋結果受搜尋引擎索引與各網站公開可見性影響，不保證每個來源每次都有結果。
+- 需要遵守各網站條款、登入／付費限制及著作權；不繞過存取控制。
+- Brave Search API 需要啟用方案及 API 金鑰；請在其控制台查看最新價格與額度。不要把金鑰提交到 GitHub。
+
+官方文件：
+- https://api-dashboard.search.brave.com/documentation/services/web-search
+- https://api-dashboard.search.brave.com/documentation/guides/authentication
+- https://developers.cloudflare.com/workers/configuration/environment-variables/
