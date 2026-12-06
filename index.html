@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+<title>閱讀網｜AI 智慧小說閱讀器</title>
+</head>
+<body>
+<header><h1>閱讀網</h1><p>AI 智慧小說搜尋與離線閱讀器</p></header>
+<main>
+<section class="panel"><h2>小說搜尋</h2><form id="searchForm"><input id="keyword" placeholder="輸入小說名稱或作者" aria-label="小說名稱或作者"><button>搜尋來源</button></form><p class="hint">搜尋會開啟各來源網站；請遵守來源網站條款及著作權規定。</p>
+<div class="sources"><a target="_blank" rel="noopener" href="https://czbooks.net/">小說狂人</a><a target="_blank" rel="noopener" href="https://www.sto9.com/">思兔閱讀</a><a target="_blank" rel="noopener" href="https://www.oop.tw/">OOP 小說網</a></div></section>
+<section class="panel"><h2>匯入 TXT</h2><input id="fileInput" type="file" accept=".txt,text/plain"><p class="hint">匯入的檔案儲存在此裝置的瀏覽器資料庫，可離線閱讀。</p></section>
+<section class="panel"><h2>我的書架 <span id="bookCount" class="count">0</span></h2><div id="bookList" class="book-list"><p class="hint">尚未匯入小說。</p></div></section>
+<section id="reader" class="panel reader" hidden><div class="reader-head"><button id="backBtn" class="secondary">返回書架</button><div><button id="smaller" class="secondary">A−</button><button id="larger" class="secondary">A＋</button></div></div><h2 id="readerTitle"></h2><article id="readerContent"></article></section>
+</main><footer>閱讀網 V1 · 本機優先 · 繁體中文</footer>
+<script src="./app.js"></script>
+</body></html>
